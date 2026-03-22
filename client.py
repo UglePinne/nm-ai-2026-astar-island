@@ -151,3 +151,24 @@ def get_my_rounds(session: requests.Session) -> list[dict]:
     """Fetch all rounds with your team's scores, rank, and budget info."""
     resp = session.get(f"{BASE_URL}/astar-island/my-rounds")
     return _handle_response(resp, "GET /my-rounds")
+
+
+def get_my_predictions(session: requests.Session, round_id: str) -> list[dict]:
+    """Fetch your team's submitted predictions for a round."""
+    resp = session.get(f"{BASE_URL}/astar-island/my-predictions/{round_id}")
+    return _handle_response(resp, f"GET /my-predictions/{round_id}")
+
+
+def get_round_analysis(
+    session: requests.Session,
+    round_id: str,
+    seed_index: int,
+) -> dict:
+    """
+    Fetch post-round analysis for one seed.
+
+    Endpoint returns your submitted prediction and the organizer-computed
+    ground-truth probability tensor for detailed error analysis.
+    """
+    resp = session.get(f"{BASE_URL}/astar-island/analysis/{round_id}/{seed_index}")
+    return _handle_response(resp, f"GET /analysis/{round_id}/{seed_index}")

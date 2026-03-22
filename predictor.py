@@ -3,13 +3,16 @@ Astar Island — Prediction Builder.
 
 Blends initial-state priors with empirical observation frequencies
 to produce valid H×W×6 probability tensors for submission.
+
+Initial-state grids use internal codes (10=Ocean, 11=Plains) which
+are mapped to prediction classes via INTERNAL_TO_CLASS.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from config import NUM_CLASSES, MIN_PROB_FLOOR
+from config import NUM_CLASSES, MIN_PROB_FLOOR, INTERNAL_TO_CLASS
 
 
 # ── Prior Builder ────────────────────────────────────────────────────────────
@@ -34,9 +37,10 @@ def build_initial_prior(
         grid: list[list[int]] = state["grid"]
 
         for y, row in enumerate(grid):
-            for x, code in enumerate(row):
-                if 0 <= code < NUM_CLASSES:
-                    prior[y, x, code] += 0.5          # boost initial type
+            for x, raw_code in enumerate(row):
+                cls = INTERNAL_TO_CLASS.get(raw_code)
+                if cls is not None:
+                    prior[y, x, cls] += 0.5          # boost initial type
 
         # Normalise each cell to sum to 1
         prior /= prior.sum(axis=2, keepdims=True)
@@ -76,9 +80,14 @@ def build_predictions(
         observed_mask = total_obs > 0            # (H, W)
         pred = np.where(observed_mask[..., np.newaxis], smoothed, prior)
 
-        # Final safety: clamp floor and renormalise
-        pred = np.clip(pred, MIN_PROB_FLOOR, None)
-        pred /= pred.sum(axis=2, keepdims=True)
+        # Final safety: iterative clip-floor-renormalize
+        # A single pass can push values below floor during renorm,
+        # so repeat until stable (converges in 2-3 iterations).
+        for _ in range(5):
+            pred = np.clip(pred, MIN_PROB_FLOOR, None)
+            pred /= pred.sum(axis=2, keepdims=True)
+            if pred.min() >= MIN_PROB_FLOOR - 1e-12:
+                break
 
         predictions[seed_idx] = pred
 

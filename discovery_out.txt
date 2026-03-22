@@ -1,0 +1,70 @@
+[..] Creating authenticated session...
+[..] Fetching active round...
+[OK] Active round: fd82f643-15e2-40e7-9866-8d8f5157081c
+------------------------------------------------------------
+[..] Fetching round details...
+   Map size:    40 x 40
+   Seeds:       5
+------------------------------------------------------------
+[..] Checking query budget...
+   Budget:      0 / 50 queries used
+------------------------------------------------------------
+[..] Initial states: 5 seed(s)
+
+   Seed 0:
+     Grid shape:    40 x 40
+     Settlements:   42
+     Terrain codes:
+         1 Settlement      41  (  2.6%)
+         2 Port             1  (  0.1%)
+         4 Forest         337  ( 21.1%)
+         5 Mountain        15  (  0.9%)
+        10 Ocean          257  ( 16.1%)
+        11 Plains         949  ( 59.3%)
+
+   Seed 1:
+     Grid shape:    40 x 40
+     Settlements:   41
+     Terrain codes:
+         1 Settlement      38  (  2.4%)
+         2 Port             3  (  0.2%)
+         4 Forest         352  ( 22.0%)
+         5 Mountain        15  (  0.9%)
+        10 Ocean          226  ( 14.1%)
+        11 Plains         966  ( 60.4%)
+
+   Seed 2:
+     Grid shape:    40 x 40
+     Settlements:   47
+     Terrain codes:
+         1 Settlement      43  (  2.7%)
+         2 Port             4  (  0.2%)
+         4 Forest         359  ( 22.4%)
+         5 Mountain        16  (  1.0%)
+        10 Ocean          200  ( 12.5%)
+        11 Plains         978  ( 61.1%)
+
+   Seed 3:
+     Grid shape:    40 x 40
+     Settlements:   45
+     Terrain codes:
+         1 Settlement      44  (  2.8%)
+         2 Port             1  (  0.1%)
+         4 Forest         336  ( 21.0%)
+         5 Mountain        28  (  1.8%)
+        10 Ocean          247  ( 15.4%)
+        11 Plains         944  ( 59.0%)
+
+   Seed 4:
+     Grid shape:    40 x 40
+     Settlements:   62
+     Terrain codes:
+         1 Settlement      57  (  3.6%)
+         2 Port             5  (  0.3%)
+         4 Forest         315  ( 19.7%)
+         5 Mountain        14  (  0.9%)
+        10 Ocean          204  ( 12.8%)
+        11 Plains        1005  ( 62.8%)
+
+------------------------------------------------------------
+[OK] Discovery complete. No simulation queries were used.
